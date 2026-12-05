@@ -17,8 +17,8 @@ Minimal, zero-build personal academic homepage and Markdown blog inspired by [hz
 ├── cv.html                 # Printable web CV (Print / Save as PDF)
 ├── assets/
 │   ├── avatar.png
-│   ├── xjtu-badge.svg
-│   └── pubs/               # Publication teaser diagrams (can be replaced with paper figures/GIFs)
+│   ├── xjtu-logo.png
+│   └── pubs/               # Real publication teaser/overview figures (.jpg)
 └── blog/
     ├── index.html          # Blog listing with tag filter & search
     ├── post.html           # Markdown + KaTeX post reader
