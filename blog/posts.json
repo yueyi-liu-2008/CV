@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "video-generation-notes",
+    "title": "Notes on Autoregressive Video Generation & Distributional Post-Training",
+    "date": "2026-12-05",
+    "tags": ["Video Generation", "Diffusion", "Research Notes"],
+    "readingTime": "4 min read",
+    "summary": "A concise synthesis of three themes from my recent research: sample-based distribution matching for streaming video (Elastic Forcing), Wasserstein gradient flows for one-step generation (MGFlow), and prior-preserving test-time tuning (Elastic TTT)."
+  },
+  {
+    "slug": "welcome",
+    "title": "Welcome to My Personal Academic Blog · 个人学术博客开篇",
+    "date": "2026-12-05",
+    "tags": ["Meta", "Guide"],
+    "readingTime": "2 min read",
+    "summary": "An introduction to this minimal static homepage & Markdown blog setup, along with a quick workflow for writing and publishing new posts with LaTeX math and code."
+  }
+]

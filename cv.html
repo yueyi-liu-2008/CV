@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yueyi Liu - Curriculum Vitae</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: #f2f1ed;
+    font-family: "Georgia", "Times New Roman", serif;
+    color: #222222;
+    padding: 20px 12px 36px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .toolbar {
+    max-width: 210mm;
+    margin: 0 auto 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Arial", sans-serif;
+  }
+
+  .toolbar-links {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid #d4d0c8;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .tool-btn:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+  }
+
+  .tool-btn-primary {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+  }
+
+  .tool-btn-primary:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+  }
+
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 26px rgba(0, 0, 0, 0.08);
+  }
+
+  .bg-top-right {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 210mm;
+    height: 85mm;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .bg-bottom-left {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 210mm;
+    height: 65mm;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    padding: 15mm 15mm 14mm 15mm;
+    min-height: 297mm;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 7mm;
+  }
+
+  .header-info {
+    flex: 1;
+    padding-right: 4mm;
+  }
+
+  .name {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Arial", sans-serif;
+    font-size: 25pt;
+    font-weight: 700;
+    color: #111111;
+    letter-spacing: 0.3px;
+    margin-bottom: 2.8mm;
+    line-height: 1.1;
+  }
+
+  .tagline {
+    font-size: 9.2pt;
+    color: #3f4a56;
+    margin-bottom: 1.8mm;
+    line-height: 1.4;
+  }
+
+  .contact {
+    font-size: 9.8pt;
+    color: #2b323b;
+    margin-bottom: 1.8mm;
+    line-height: 1.4;
+  }
+
+  .contact a {
+    color: #1c3d5a;
+    text-decoration: none;
+  }
+
+  .contact a:hover {
+    text-decoration: underline;
+  }
+
+  .interests {
+    font-size: 9.8pt;
+    color: #2b323b;
+    line-height: 1.4;
+  }
+
+  .sep {
+    color: #9aa5b1;
+    margin: 0 5px;
+  }
+
+  .avatar-wrap {
+    width: 31mm;
+    height: 36mm;
+    flex-shrink: 0;
+    margin-top: -2mm;
+    margin-right: 1mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 5px rgba(28, 61, 90, 0.14));
+  }
+
+  .section {
+    margin-bottom: 6.2mm;
+  }
+
+  .section-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Arial", sans-serif;
+    font-size: 12.5pt;
+    font-weight: 700;
+    color: #1c3d5a;
+    margin-bottom: 2.8mm;
+    letter-spacing: 0.2px;
+  }
+
+  .entry {
+    margin-bottom: 4.6mm;
+  }
+
+  .entry:last-child {
+    margin-bottom: 0;
+  }
+
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.9mm;
+  }
+
+  .entry-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Arial", sans-serif;
+    font-size: 10.4pt;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  .entry-title-light {
+    font-weight: 600;
+    color: #222222;
+  }
+
+  .entry-date {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Arial", sans-serif;
+    font-size: 9.4pt;
+    color: #5a738e;
+    white-space: nowrap;
+    margin-left: 8px;
+  }
+
+  .entry-meta {
+    font-size: 9.4pt;
+    color: #6c7682;
+    margin-bottom: 0.9mm;
+    line-height: 1.38;
+  }
+
+  .entry-meta .italic-accent {
+    font-style: italic;
+    color: #55606e;
+  }
+
+  .paper-title {
+    font-size: 9.6pt;
+    color: #222222;
+    margin-bottom: 1.1mm;
+    line-height: 1.35;
+  }
+
+  .hl-red {
+    color: #c02820;
+    font-weight: 700;
+  }
+
+  .hl-red-italic {
+    color: #c02820;
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  .hl-bold-italic {
+    font-weight: 700;
+    font-style: italic;
+    color: #1a1a1a;
+  }
+
+  .arxiv-link {
+    color: #d49b1a;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .arxiv-link:hover {
+    text-decoration: underline;
+  }
+
+  ul.bullets {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  ul.bullets li {
+    position: relative;
+    padding-left: 11px;
+    font-size: 9.7pt;
+    line-height: 1.52;
+    color: #262626;
+    margin-bottom: 1.6mm;
+  }
+
+  ul.bullets li:last-child {
+    margin-bottom: 0;
+  }
+
+  ul.bullets li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #4a5568;
+    font-weight: 700;
+  }
+
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+    }
+
+    .no-print {
+      display: none !important;
+    }
+
+    .sheet {
+      box-shadow: none;
+      width: 210mm;
+      height: 297mm;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .sheet {
+      width: 100%;
+      min-height: auto;
+    }
+
+    .page {
+      padding: 20px 18px;
+      min-height: auto;
+    }
+
+    .header {
+      flex-direction: column-reverse;
+      gap: 12px;
+    }
+
+    .entry-header {
+      flex-direction: column;
+    }
+
+    .entry-date {
+      margin-left: 0;
+      margin-top: 2px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="toolbar no-print">
+    <div class="toolbar-links">
+      <a class="tool-btn" href="./">← Back to Homepage</a>
+      <a class="tool-btn" href="./blog/">Blog</a>
+    </div>
+    <button type="button" class="tool-btn tool-btn-primary" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="sheet">
+    <svg class="bg-top-right" viewBox="0 0 794 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="topGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#eaf3fc" stop-opacity="0"/>
+          <stop offset="45%" stop-color="#dcebfa" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#c6e0f7" stop-opacity="0.7"/>
+        </linearGradient>
+        <linearGradient id="topGrad2" x1="10%" y1="0%" x2="100%" y2="80%">
+          <stop offset="0%" stop-color="#f2f7fd" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#cfe4f7" stop-opacity="0.55"/>
+        </linearGradient>
+      </defs>
+      <path d="M 280 0 C 420 55, 580 120, 794 175 L 794 0 Z" fill="url(#topGrad1)"/>
+      <path d="M 430 0 C 520 95, 650 155, 794 130 L 794 0 Z" fill="url(#topGrad2)"/>
+      <path d="M 190 0 C 370 110, 590 155, 794 215" fill="none" stroke="#8fb8de" stroke-width="1.2" stroke-opacity="0.38"/>
+      <path d="M 330 0 C 480 85, 645 140, 794 165" fill="none" stroke="#8fb8de" stroke-width="0.9" stroke-opacity="0.32"/>
+      <circle cx="678" cy="76" r="95" fill="none" stroke="#a6c8e8" stroke-width="1" stroke-opacity="0.35"/>
+    </svg>
+
+    <svg class="bg-bottom-left" viewBox="0 0 794 245" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="botGrad1" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#cde2f6" stop-opacity="0.7"/>
+          <stop offset="55%" stop-color="#e3f0fb" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M 0 95 C 120 145, 290 190, 520 245 L 0 245 Z" fill="url(#botGrad1)"/>
+      <path d="M 0 135 C 150 170, 310 215, 450 245" fill="none" stroke="#8fb8de" stroke-width="1.2" stroke-opacity="0.4"/>
+      <path d="M 0 165 C 130 195, 250 225, 360 245" fill="none" stroke="#8fb8de" stroke-width="0.9" stroke-opacity="0.35"/>
+    </svg>
+
+    <div class="page">
+      <div class="header">
+        <div class="header-info">
+          <div class="name">Yueyi Liu</div>
+          <div class="tagline">
+            School of Artificial Intelligence, Xi'an Jiaotong University<span class="sep">|</span>Class of 2028<span class="sep">|</span>Gifted Young Program
+          </div>
+          <div class="contact">
+            <a href="mailto:lyy19780815@stu.xjtu.edu.cn">lyy19780815@stu.xjtu.edu.cn</a><span class="sep">|</span><a href="https://github.com/yueyi-liu-2008" target="_blank" rel="noopener noreferrer">github.com/yueyi-liu-2008</a><span class="sep">|</span><a href="./">Homepage</a>
+          </div>
+          <div class="interests">
+            Research Interests: Image and Video Generation, Video Editing, Embodied AI
+          </div>
+        </div>
+        <div class="avatar-wrap">
+          <img src="./assets/avatar.png" alt="Yueyi Liu">
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Education</div>
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">Xi'an Jiaotong University, <span class="entry-title-light">School of Artificial Intelligence (Qian Xuesen Class)</span></div>
+            <div class="entry-date">2024.09 - 2028.09</div>
+          </div>
+          <div class="entry-meta">
+            Undergraduate Student<span class="sep">|</span><span class="italic-accent">Special Class for the Gifted Young</span> (Early Admission, 2 Years Ahead)
+          </div>
+          <ul class="bullets">
+            <li>Major Rank <span class="hl-red">2/66</span> over the first four semesters; achieved full GPA in over 10 courses.</li>
+            <li>CET-6: <span class="hl-red">580</span>; IELTS: <span class="hl-red">7.5</span> (Listening: 8.5, Reading: 8.5), with strong academic literature reading and English communication skills.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Research Experience</div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">Elastic Forcing for Autoregressive Video Generation</div>
+            <div class="entry-date">2026.06 - 2026.09</div>
+          </div>
+          <div class="entry-meta">
+            Co-first Author<span class="sep">|</span><a class="arxiv-link" href="https://arxiv.org/abs/2609.35491" target="_blank" rel="noopener noreferrer">arXiv:2609.35491</a>
+          </div>
+          <div class="paper-title">From Scores to Samples: Elastic Forcing for Streaming Video Generation</div>
+          <ul class="bullets">
+            <li>Proposed a distribution matching method distinct from DMD, achieving superior generation quality over DMD with lower computational overhead.</li>
+            <li>Compatible with existing Self-Forcing improvements and enabled single-node training for a 14B-parameter model.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">Distributional Post-training for One-Step Visual Generation</div>
+            <div class="entry-date">2026.06 - 2026.09</div>
+          </div>
+          <div class="entry-meta">
+            Co-first Author<span class="sep">|</span><a class="arxiv-link" href="https://arxiv.org/abs/2609.35763" target="_blank" rel="noopener noreferrer">arXiv:2609.35763</a>
+          </div>
+          <div class="paper-title">Unifying Distributional Post-training for One-Step Visual Generation</div>
+          <ul class="bullets">
+            <li>Investigated one-step image generation based on MG-flow, outperforming Drifting and FD-loss experimentally, and applied it to text-to-image generation.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">Elastic TTT for Video Editing</div>
+            <div class="entry-date">2026.01 - 2026.05</div>
+          </div>
+          <div class="entry-meta">
+            Co-first Author (First-listed)<span class="sep">|</span><span class="hl-red">Accepted to AAAI 2027</span><span class="sep">|</span><a class="arxiv-link" href="https://arxiv.org/abs/2607.21529" target="_blank" rel="noopener noreferrer">arXiv:2607.21529</a>
+          </div>
+          <div class="paper-title">Elastic TTT: Prior-Preserving Test-Time Tuning for Video Editing</div>
+          <ul class="bullets">
+            <li>Contributed to methodology design, implemented experimental code, and drafted the initial manuscript; investigated prior-preserving test-time tuning for video editing.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">InteracVid: Interactive Audio-Visual Dataset</div>
+            <div class="entry-date">2026.04 - 2026.05</div>
+          </div>
+          <div class="entry-meta">
+            Third Author<span class="sep">|</span><a class="arxiv-link" href="https://arxiv.org/abs/2608.01157" target="_blank" rel="noopener noreferrer">arXiv:2608.01157</a>
+          </div>
+          <div class="paper-title">InteracVid: Building a Real Interactive Audio-Visual Response Dataset from Live-Chat Videos</div>
+          <ul class="bullets">
+            <li>Participated in and completed the construction and curation of the InteracVid interactive audio-visual dataset.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Honors &amp; Awards</div>
+        <ul class="bullets">
+          <li>National College Students Innovation and Entrepreneurship Training Program, <span class="hl-bold-italic">National Excellence Award</span>.</li>
+          <li>National English Competition for College Students (NECCS), <span class="hl-red-italic">National First Prize</span>.</li>
+          <li>Outstanding Student, Xi'an Jiaotong University.</li>
+          <li>Provincial Second Prize, Chinese Mathematics Competitions (CMC).</li>
+          <li>Published a research article in the college journal <em>Journal of Everest (Zhufeng Xuebao)</em>.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
